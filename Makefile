@@ -123,7 +123,7 @@ reset-db: ## Remove the SQLite database file for a fresh start
 
 clean-all: clean ## Clean everything including generated Ent code
 	# Remove all generated code under ent/ except schema/ (source of truth) and generate.go
-	find ent/ -mindepth 1 ! -name schema ! -name generate.go -exec rm -rf {} +
+	find ent/ -mindepth 1 \( -name schema -o -name generate.go \) -prune -o -exec rm -rf {} +
 	# Keep: ent/schema/, ent/generate.go
 
 # -----------------------------------------------------------------------------
