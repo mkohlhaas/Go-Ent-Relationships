@@ -67,11 +67,17 @@ Ent **automatically maintains symmetry** — adding A→B also adds B→A.
 
 ---
 
-## Running the Demo
+## Using the Demo
+
+When making schema changes or starting fresh, the typical cycle is:
 
 ```bash
-go run main.go
+make clean-all  # Remove all generated code and database files
+make generate   # Regenerate Ent code from ent/schema/
+make run        # Run the demo (creates a fresh ent.db)
 ```
+
+This ensures you start with a clean slate: no stale generated code, no leftover rows in `ent.db`, and freshly generated Ent bindings from your schema.
 
 Output shows all 8 patterns working with real queries.
 
