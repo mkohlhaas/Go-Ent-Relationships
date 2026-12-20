@@ -122,10 +122,9 @@ reset-db: ## Remove the SQLite database file for a fresh start
 	@echo "Database removed. Run 'make run' to recreate it."
 
 clean-all: clean ## Clean everything including generated Ent code
-	rm -rf ent/*.go
-	rm -rf ent/migrate/
-	rm -rf ent/predicate/
-	# Keep: ent/generate.go, ent/schema/, ent/tools.go
+	# Remove all generated code under ent/ except schema/ (source of truth) and generate.go
+	find ent/ -mindepth 1 ! -name schema ! -name generate.go -exec rm -rf {} +
+	# Keep: ent/schema/, ent/generate.go
 
 # -----------------------------------------------------------------------------
 # CI / Quality Gates
