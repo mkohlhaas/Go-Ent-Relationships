@@ -14,8 +14,8 @@ import (
 )
 
 func main() {
-	// Open SQLite database
-	db, err := sql.Open(dialect.SQLite, "file:ent?mode=memory&cache=shared&_fk=1")
+	// Open SQLite database (file-backed, persists across runs)
+	db, err := sql.Open(dialect.SQLite, "file:ent.db?_fk=1")
 	if err != nil {
 		log.Fatal(err)
 	}

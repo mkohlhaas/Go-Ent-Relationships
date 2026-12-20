@@ -77,6 +77,81 @@ Output shows all 8 patterns working with real queries.
 
 ---
 
+## Makefile / Development Workflow
+
+The project includes a `Makefile` with targets for development, testing, code generation, and database management. Run `make help` to list them at any time.
+
+### Development workflow
+
+| Target | Description |
+|--------|-------------|
+| `make tidy` | Run `go mod tidy` |
+| `make fmt` | Format all Go code with `gofmt` |
+| `make vet` | Run `go vet ./...` |
+| `make lint` | Run `golangci-lint` (if installed) |
+| `make check` | Quick pre-commit check: tidy, fmt, vet, test |
+
+### Code generation
+
+| Target | Description |
+|--------|-------------|
+| `make generate` | Regenerate Ent code from `ent/schema/` |
+| `make generate-watch` | Watch schema files and regenerate on change (requires `entr`) |
+| `make schema-graph` | Generate `ent/graph.svg` schema diagram (requires `graphviz`) |
+
+### Build & run
+
+| Target | Description |
+|--------|-------------|
+| `make build` | Build binary to `bin/ent-relationships` |
+| `make run` | Regenerate Ent code, then run `go run main.go` |
+| `make run-fast` | Run `go run main.go` without regenerating |
+
+### Testing
+
+| Target | Description |
+|--------|-------------|
+| `make test` | Regenerate, then run `go test -v ./...` |
+| `make test-short` | Regenerate, then run `go test ./...` |
+| `make test-race` | Regenerate, then run tests with the race detector |
+| `make test-cover` | Regenerate, then run tests with coverage report |
+| `make test-bench` | Regenerate, then run benchmarks |
+
+### Database (file-based SQLite)
+
+The demo now uses a real SQLite database file, `ent.db`, in the project root (not in-memory). It persists across runs.
+
+| Target | Description |
+|--------|-------------|
+| `make reset-db` | Remove `ent.db` (and WAL/SHM sidecars) for a fresh start |
+| `make clean` | Remove `bin/`, coverage files, and all `*.db` files |
+| `make clean-all` | `clean` plus remove all generated Ent code and `ent/migrate/` |
+
+> Use `make reset-db` when you want a clean database — otherwise each `make run` adds new rows to the existing `ent.db`.
+
+### Migrations (requires [Atlas](https://atlasgo.io))
+
+| Target | Description |
+|--------|-------------|
+| `make migrate-create` | Create a new migration file |
+| `make migrate-up` | Apply pending migrations |
+| `make migrate-down` | Rollback the last migration |
+| `make migrate-status` | Show migration status |
+
+### CI & aliases
+
+| Target | Description |
+|--------|-------------|
+| `make ci` | Full CI pipeline: tidy, generate, fmt, vet, test-race |
+| `make g` | Alias for `generate` |
+| `make t` | Alias for `test` |
+| `make tv` | Alias for `test-race` |
+| `make r` | Alias for `run` |
+| `make rf` | Alias for `run-fast` |
+| `make c` | Alias for `check` |
+
+---
+
 ## Schema Files
 
 | File | Pattern | Types Involved |

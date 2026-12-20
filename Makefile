@@ -114,7 +114,12 @@ clean: ## Clean generated files and build artifacts
 	rm -f coverage.out coverage.html
 	rm -f ent/*.sqlite3
 	rm -f ent/*.db
+	rm -f *.db *.db-shm *.db-wal
 	# Note: Does not remove generated Ent code in ent/*.go
+
+reset-db: ## Remove the SQLite database file for a fresh start
+	rm -f *.db *.db-shm *.db-wal
+	@echo "Database removed. Run 'make run' to recreate it."
 
 clean-all: clean ## Clean everything including generated Ent code
 	rm -rf ent/*.go
